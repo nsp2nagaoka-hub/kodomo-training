@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>こども性暴力防止法 従事者向けオンライン研修システム</title>
+<style>
+  :root {
+    --primary: #1e56a0;
+    --primary-light: #e8f0fe;
+    --accent: #f39c12;
+    --success: #27ae60;
+    --danger: #c0392b;
+    --bg: #f4f7f9;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --border: #dce4ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header h1 { font-size: 1.2rem; margin: 0; }
+  .user-badge {
+    background: rgba(255,255,255,0.18);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+  }
+  .container { max-width: 980px; margin: 24px auto; padding: 0 16px 60px; }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tab-btn .status-pill {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: normal;
+    margin-top: 4px;
+  }
+  .progress-bar-wrap {
+    background: #e0e6ed;
+    border-radius: 999px;
+    height: 14px;
+    overflow: hidden;
+    margin: 10px 0 4px;
+  }
+  .progress-bar-fill {
+    background: var(--success);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s;
+  }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn-success { background: var(--success); }
+  .btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-sm { padding: 8px 14px; font-size: 0.88rem; }
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+  .form-group { margin-bottom: 16px; }
+  label { font-weight: bold; display: block; }
+  .video-list { display: grid; gap: 12px; }
+  .video-item {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .video-item.done { border-color: var(--success); background: #f3fbf6; }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+  .badge-done { background: var(--success); color: #fff; }
+  .badge-pending { background: #e0e6ed; color: #555; }
+  #player-box {
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    aspect-ratio: 16 / 9;
+  }
+  #player-box iframe { width: 100%; height: 100%; border: 0; }
+  .choice-list {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .choice-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: normal;
+    background: #fafbfd;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .choice-label:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .choice-label input {
+    width: auto;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .quiz-section-title {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 24px 0 12px;
+  }
+  .quiz-q {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .ox-group { display: flex; gap: 16px; margin-top: 8px; }
+  .ox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .ox-label input { width: auto; margin: 0; }
+  .explanation {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+  }
+  .exp-ok { background: #eafaf1; border-left: 4px solid var(--success); }
+  .exp-ng { background: #fdedec; border-left: 4px solid var(--danger); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>こども性暴力防止法 従事者向けオンライン研修</h1>
+  <div class="user-badge" id="header-user">未ログイン</div>
+</header>
+
+<div class="container">
+
+  <div id="login-view" class="card">
+    <h2>受講者情報の入力</h2>
+    <p>お名前を入力して「研修を開始する」を押してください。</p>
+    <div class="form-group">
+      <label for="emp-name">氏名（必須）</label>
+      <input type="text" id="emp-name" placeholder="例：山田 太郎">
+    </div>
+    <button type="button" class="btn" id="start-btn">研修を開始する</button>
+  </div>
+
+  <div id="main-view" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong>総合進捗状況</strong>
+        <span id="overall-text">0% 完了</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="overall-bar"></div>
+      </div>
+      <div style="font-size:0.85rem; color:#666; margin-top:6px;">
+        全8本の動画視聴・全5単元の個人演習・確認テスト（80%以上正答）の完了後、「4. 受講結果の提出」タブから結果を送信してください。
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-videos" data-tab="videos">
+        1. 研修動画（全8本）
+        <span class="status-pill" id="pill-videos">0 / 8 完了</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-exercises" data-tab="exercises">
+        2. 個人演習（全5単元）
+        <span class="status-pill" id="pill-exercises">0 / 5 完了</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-quiz" data-tab="quiz">
+        3. 確認テスト（全60問）
+        <span class="status-pill" id="pill-quiz">未受験</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-report" data-tab="report">
+        4. 受講結果の提出
+        <span class="status-pill" id="pill-report">管理者へ送信</span>
+      </button>
+    </div>
+
+    <div id="view-videos" class="card">
+      <h2>標準研修動画の視聴（こども家庭庁 公式動画）</h2>
+      <p style="font-size:0.9rem; color:#555;">
+        視聴したい動画の「再生する」を押してください。視聴が終わったら「視聴完了にする」ボタンを押してください。
+      </p>
+      <div id="player-container" class="hidden">
+        <h3 id="now-playing-title" style="margin-bottom:8px;"></h3>
+        <div id="player-box"><iframe id="yt-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <span id="watch-status" style="font-weight:bold; color:var(--primary);">再生中...</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-success btn-sm" id="complete-video-btn">視聴完了にする</button>
+            <button type="button" class="btn btn-outline btn-sm" id="close-player-btn">プレイヤーを閉じる</button>
+          </div>
+        </div>
+      </div>
+      <div class="video-list" id="video-list"></div>
+    </div>
+
+    <div id="view-exercises" class="card hidden">
+      <h2>従事者向け 個人演習ワーク（全5単元・4択式）</h2>
+      <p style="font-size:0.9rem; color:#555;">
+        各事例を読み、最も適切な考え・対応を4つの選択肢から1つ選んで「回答を確定して解説を見る」を押してください。全5単元の回答で演習完了となります。
+      </p>
+      <div id="exercise-list"></div>
+    </div>
+
+    <div id="view-quiz" class="card hidden">
+      <h2>こども性暴力防止法 確認テスト（全60問・〇×式）</h2>
+      <p style="font-size:0.9rem; color:#555;">
+        すべての設問に「〇」または「×」で回答し、最下部の「テストを採点する」ボタンを押してください（合格基準：48問以上正解 / 80%）。
+      </p>
+      <div id="quiz-container"></div>
+      <div style="margin-top:24px; text-align:center;">
+        <button type="button" class="btn btn-success" style="font-size:1.05rem; padding:14px 36px;" id="grade-quiz-btn">テストを採点する</button>
+      </div>
+      <div id="quiz-result-box" class="card hidden" style="margin-top:20px; border:2px solid var(--primary);"></div>
+    </div>
+
+    <div id="view-report" class="card hidden">
+      <h2>受講結果の確認・提出</h2>
+      <div id="summary-box" style="background:#f8fafc; padding:16px; border-radius:8px; margin-bottom:20px;"></div>
+
+      <div style="background:#eafaf1; border:1.5px solid var(--success); padding:20px; border-radius:8px; margin-bottom:20px;">
+        <h3 style="margin-top:0; color:var(--success);">管理者へ受講結果・進捗を送信する</h3>
+        <p style="font-size:0.95rem;">
+          下のボタンを押すと、あなたの受講進捗・演習回答・確認テスト結果が管理者（info@nagaoka-swim.com）へ送信されます。
+        </p>
+        <button type="button" class="btn btn-success" style="font-size:1.05rem; padding:14px 28px;" id="send-gas-btn">
+          受講結果を送信する
+        </button>
+        <p id="gas-status" style="margin-top:12px; font-weight:bold;"></p>
+      </div>
+
+      <details style="margin-top:16px; font-size:0.9rem; color:#555;">
+        <summary style="cursor:pointer; font-weight:bold;">控えとしてCSVファイルをダウンロードしたい場合</summary>
+        <p style="margin-top:8px;">ご自身の控えとして手元に保存したい場合は、以下からCSVをダウンロードできます。</p>
+        <button type="button" class="btn btn-outline btn-sm" id="download-csv-btn">受講結果CSVをダウンロード</button>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script>
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx3jMpirBI8UtqNpT4i2WWjXkk2jtuGsc4G-20IGqhr50X43e_gPH4XAK7jT4ArcGHR/exec";
+
+const VIDEOS = [
+  { id: "PMYFGJ_Xdyo", title: "① こども性暴力防止法の概要", duration: "11分14秒" },
+  { id: "uQ-O9jPP9aU", title: "② 性暴力の防止に関する基礎", duration: "15分06秒" },
+  { id: "4TRpAF_Pbj0", title: "③ 安全確保措置 1. 早期発見のための取組", duration: "15分28秒" },
+  { id: "3wBGuTvUKfI", title: "④ 安全確保措置 2. 疑いを把握した従事者の初期対応", duration: "18分10秒" },
+  { id: "9rFSzTfyuBc", title: "⑤ 安全確保措置 3. 疑いの報告後の組織的な対応", duration: "9分43秒" },
+  { id: "rfXfK6UGxww", title: "⑥ 犯罪事実確認", duration: "10分15秒" },
+  { id: "hsQjEH_N9kw", title: "⑦ 防止措置", duration: "6分48秒" },
+  { id: "siSNfn7g-wU", title: "⑧ 情報管理措置", duration: "7分05秒" }
+];
+
+const EXERCISES = [
+  {
+    id: "ex1",
+    title: "単元1：安全確保措置 ア. 認知の偏りのシミュレーション",
+    prompt: "【事例】職員Bは記録が伸び悩むこどもの相談に一対一で乗る中で「スキンシップを求めている」と考え抱きしめました。後日こどもから「恐怖を感じて何も言えなかった」と訴えがありましたが、職員Bは「こどもも喜んでいて嫌がっていなかった」と主張しています。この事例における最も適切な評価はどれですか。",
+    options: [
+      "A. こどもがその場で拒否しなかったため、職員Bの判断に問題はなく通常の励ましといえる。",
+      "B. 指導者という上下関係から恐怖や期待に応えたい気持ちで拒否できなかった可能性が高く、職員Bには「喜んでいる」と思い込む認知の偏りがある。",
+      "C. 次回からは抱きしめる前に「ハグしていい？」と本人に確認すれば不適切な行為にはならない。",
+      "D. 指導熱心なあまり起きた善意の行動なので、本人の気持ちを確認するまでは様子を見るべきである。"
+    ],
+    correct: 1,
+    explanation: "指導者とこどもには「支配性（上下関係）」があり、こどもは恐怖や期待に応えたい気持ちから明確に拒否できないことがあります。相手の立場に立てず「喜んでいる」と思い込むのは典型的な認知の偏りであり、不必要な身体接触は一切許容されません。"
+  },
+  {
+    id: "ex2",
+    title: "単元2：安全確保措置 イ. 日常的な観察における留意点",
+    prompt: "【事例】最近、特定の児童に「頻繁な腹痛の訴え」「急に元気がなくなる」「着替えを極端に嫌がる」といった変化が見られます。従事者として最初にとるべき最も適切な対応はどれですか。",
+    options: [
+      "A. 「誰かに嫌なことされた？」「〇〇先生に触られた？」と具体的な質問をして事実を聞き出す。",
+      "B. 思春期や体調不良の一時的なものと考え、本人が自分から相談してくるまで一切声を掛けずに待つ。",
+      "C. 「最近どう？元気がないみたいだけど」とオープンに声を掛けつつ、複数職員で観察・記録を共有し、事業者のルールに沿って管理者に報告する。",
+      "D. 疑わしい職員に直接「あの子に何かしましたか」と問い詰め、本人の言い分を確認する。"
+    ],
+    correct: 2,
+    explanation: "具体的な内容を含む質問は「記憶の汚染（誘導）」につながるため避けます。まずは「最近どう？」とオープンに声を掛けて安心感を作りつつ、複数職員で観察・記録し、事業者の報告ルールに基づき管理者に報告します。"
+  },
+  {
+    id: "ex3",
+    title: "単元3：安全確保措置 ウ. 「不適切な行為」の理解",
+    prompt: "【事例】水泳指導や更衣補助、個別面談など、業務上どうしても身体接触や一対一対応が必要になる場面があります。性暴力や不適切な行為を防ぐための工夫・ルールとして最も適切なものはどれですか。",
+    options: [
+      "A. 信頼関係が築けている職員であれば、ドアを閉めた個室で一対一の相談に乗っても問題ない。",
+      "B. ドアを開ける・他職員の目が届く場所で行う、事前にこどもや保護者に必要性と範囲を説明し同意を得る、経過を職員間で共有・記録する。",
+      "C. 相談に乗りやすいよう、職員個人のSNSやLINEアカウントを教えていつでも連絡できるようにする。",
+      "D. すべての身体接触を完全に禁止すると指導ができないため、各職員の良識と裁量に任せる。"
+    ],
+    correct: 1,
+    explanation: "密室での一対一対応や私的SNS交換は「不適切な行為」に該当します。業務上必要な身体接触・個別対応は「オープンな環境」「事前説明と同意」「複数職員での共有・記録」の歯止めルールを徹底して行います。"
+  },
+  {
+    id: "ex4",
+    title: "単元4：安全確保措置 エ. 性暴力や不適切な行為の疑いが生じた際の初期対応",
+    prompt: "【事例】こどもから「A先生にちょっと触られた。もやもやしている。絶対に誰にも言わないでほしい」と相談を受けました。従事者の初期対応として最も適切なものはどれですか。",
+    options: [
+      "A. こどもとの信頼関係を壊さないよう「絶対に誰にも言わないよ」と約束し、自分一人で解決する。",
+      "B. 詳しい状況を知るため「いつ、どこで、何回、どんなふうに触られたのか」を細かく質問し、言い換えて整理する。",
+      "C. 安心できる場所でこどもの言葉をそのまま記録し、「あなたを守るために守ってくれる大人と相談する必要がある」と説明した上で、遅くともその日のうちに管理者へ報告する。",
+      "D. 「すごく嫌だったわけではない」と言っているため、深刻な被害ではないと判断して様子を見る。"
+    ],
+    correct: 2,
+    explanation: "初期聴き取りは「誰が」「何をした」の最小限にとどめ、こどもの言葉をそのまま記録します。「誰にも言わないで」には秘密にできない理由（こどもの安全を守るためチームで対応すること）を丁寧に説明し、遅くともその日のうちに管理者へ報告します。"
+  },
+  {
+    id: "ex5",
+    title: "単元5：情報管理措置 ア. 情報漏えい等への対応",
+    prompt: "【事例】自施設の職員に性犯罪歴があるかのような情報がSNS上に投稿されており、関係者が見れば施設や個人が特定できる状況を発見しました。このときの対応として最も適切なものはどれですか。",
+    options: [
+      "A. 投稿のコメント欄に「そのような事実は一切ありません」と施設名を出して否定コメントを書き込む。",
+      "B. 驚いたので、SNSのDM（ダイレクトメッセージ）を使って職場の同僚グループにスクリーンショットを送って共有する。",
+      "C. 噂が広まる前に、心配している保護者へ個別に電話やメールで「あの投稿はデマです」と説明する。",
+      "D. SNSでの反応・拡散やDM送信は一切行わず、直ちに自事業所の情報管理規程を確認し、定められた報告連絡体制に基づき速やかに所属長・管理者に報告する。"
+    ],
+    correct: 3,
+    explanation: "SNSでの否定コメントやDM転送はさらなる拡散・炎上や情報漏えいにつながります。性犯罪歴の有無に関する情報は厳格な管理対象であり、情報管理規程に沿って速やかに管理者へ報告することが求められます。"
+  }
+];
+
+const QUIZ_SECTIONS = [
+  {
+    section: "1. こども性暴力防止法の概要",
+    questions: [
+      { q: "こども性暴力防止法が対象とするこどもへの性暴力とは、不同意性交やわいせつな言動などであるが、盗撮は含まれない。", a: "×", exp: "不同意性交に加え、わいせつな言動、盗撮なども対象となります。" },
+      { q: "「不適切な行為」とは、行為そのものは性暴力には該当しなくとも、業務上必要な行為と言えず、その行為が継続・発展することにより性暴力につながる可能性のある行為をいい、すべての事業・業務において統一的な判断基準がある。", a: "×", exp: "どのような行為が「不適切な行為」に該当するかは、事業内容やこどもの特性などによって異なります。" },
+      { q: "加害者側には、『少し触っただけで大したことではない』『こどもは嫌がっていなかった』という一方的な思い込みが見られることがある。これを「認知の偏り」と言う。", a: "〇", exp: "正解です。" },
+      { q: "学校や認可保育所、認定こども園などを設置する事業者を「学校設置者等」といい、公立の事業者のみ法の対象となり、私立の事業者は対象外である。また、放課後児童クラブや学習塾など、義務対象以外でこどもに教育・保育などを提供する民間の事業者は、法の対象とはならない。", a: "×", exp: "学校設置者等は公立・私立を問わず全て義務対象です。放課後児童クラブや学習塾などは「民間教育保育等事業者」として認定を受けることで法の対象となります。" },
+      { q: "法の対象となった事業者には「安全確保措置」と「情報管理措置」に取り組むことが求められる。", a: "〇", exp: "正解です。" },
+      { q: "こどもの安全を守るために事業者が行う必要がある「安全確保措置」には、未然防止のためのルールの整備や従事者への研修の実施、早期発見のための相談窓口の設置や、性暴力が疑われる際の調査、被害にあったこどもの保護・支援などが含まれる。", a: "〇", exp: "正解です。" },
+      { q: "不同意性交、不同意わいせつ、児童買春、児童ポルノ所持、盗撮といった特定性犯罪は、大人に対して行われた場合は、犯罪事実確認の対象にならない。", a: "×", exp: "特定性犯罪が大人に対して行われた場合も、犯罪事実確認の対象になります。" }
+    ]
+  },
+  {
+    section: "2. 性暴力発生防止に関する基礎",
+    questions: [
+      { q: "被害者の側から見たこどもへの性暴力の特性として、「深刻さ」、「相談のしづらさ」、「発見のしづらさ」がある。", a: "〇", exp: "正解です。" },
+      { q: "こどもは、話しても大丈夫という安心感がないと、被害を打ち明けることができないことがある。そのため、被害を打ち明ける前に、保護者や友人、先生やコーチなどの身近な大人に対し、誰が批判をせずに受け止めてくれるかを、日常の会話の中で探ることがある。", a: "〇", exp: "正解です。" },
+      { q: "性暴力の加害者には、「少し触っただけだ」、「実はこどもも喜んでいる」「これだけ頑張っているから見返りを求めてもよいはずだ」などのいわゆる「思考の誤り」「認知の偏り」と呼ばれる一方的な思い込みや、自己中心的な考えが見られる。", a: "〇", exp: "正解です。" },
+      { q: "性暴力の加害者は、こどもを手なずけ、信頼関係を醸成し、こどもの心情や行動を操作して性暴力に及ぶことがある。これを「性的グルーミング」と呼ぶ。", a: "〇", exp: "正解です。" },
+      { q: "環境面から見た性暴力の特性として、①指導などを通じて支配的・優越的立場に立つ「支配性」、②業務の中で繰り返しこどもと接する「継続性」、③保護者などの目が届かない「閉鎖性」がある。教育・保育などの場では、支配性、継続性、閉鎖性のある環境は成立しにくいが、「性暴力はどこでも起こり得るものだ」との意識を持って、未然防止や早期把握に努める必要がある。", a: "×", exp: "教育・保育などの場では、支配性、継続性、閉鎖性のある環境が「成立しやすい」ため、未然防止や早期把握に努める必要があります。" },
+      { q: "すべてのこどもは生まれながらに権利を持っている。こどもの権利条約では、①差別がないこと、②命を守られ成長できること、③こどもにとって最もよいこと、④意見を表明し参加できること、の４つを基本原則として定めている。", a: "〇", exp: "正解です。" },
+      { q: "こどもが望んだと主張して性暴力を正当化することは、こどもの意見を尊重することにも、こどもの権利を守ることにもならない。こどもには、性的行為に適切に同意する能力が十分に備わっているとは言えないことを理解する必要がある。", a: "〇", exp: "正解です。" },
+      { q: "こども性暴力防止法の対象となるこどもへの性暴力とは、不同意性交やわいせつな言動などを指すが、盗撮は含まれない。", a: "×", exp: "盗撮なども対象に含まれます。" },
+      { q: "「不適切な行為」とは、行為そのものは性暴力には該当しなくとも、業務上必要な行為と言えず、その行為が継続・発展することにより性暴力につながる可能性のある行為をいい、すべての事業・業務において統一的な判断基準がある。", a: "×", exp: "事業内容やこどもの特性などによって異なります。" },
+      { q: "不適切な行為は事業内容やこどもの特性などによって異なるため、どういった行為がそれぞれの事業に照らして不適切な行為に当たるのかについて、従事者とよくコミュニケーションをとりながら、過度な委縮につながらないようにルール設定をすることが重要である。また、事業者内で定めた不適切な行為について、従事者には周知する必要があるが、こどもや保護者に対しての周知は不要である。", a: "×", exp: "従事者だけでなく、こどもや保護者に対しても周知を行う必要があります。" }
+    ]
+  },
+  {
+    section: "3. 安全確保措置 ① 早期発見のための取組",
+    questions: [
+      { q: "こども性暴力防止法における安全確保措置とは、性暴力を未然に防止し、性暴力が発生した場合は早期に発見するとともに、事実関係の調査を行い、被害にあったこどもの保護・支援や、更なる性暴力の防止につなげる取組を言う。", a: "〇", exp: "正解です。" },
+      { q: "性暴力の未然防止の取組としては、服務規律などの整備・周知、施設・事業所環境の整備、従事者への研修などがあり、早期発見の取組としては、日常観察、面談・アンケート、相談体制の整備などがある。", a: "〇", exp: "正解です。" },
+      { q: "性暴力の訴えがあった場合や、「最近様子がおかしい」といった気付きがある場合は、あらかじめ決められたルールに則って、迅速に報告・共有し、対応する。", a: "〇", exp: "正解です。" },
+      { q: "性暴力の被害にあったこどもには、心身にさまざまな反応が見られる場合があり、日頃から、こどもの心身・行動に変化がないかを観察し、小さな変化や SOS 信号を見逃さないことが重要であるが、日常的な観察は、事業者の義務ではない。", a: "×", exp: "こども性暴力防止法では、事業者にこどもに対して日常的な観察を行うことを義務付けています。" },
+      { q: "日常的な観察において気を付けるべきこどもの変化には、「からだの変化」として、腹痛や頭痛、不眠など、「こころの変化」として、元気がない、情緒不安定、落ち着きのなさなど、「行動の変化」として、人と接したがらない、人との距離が過度に近い、反抗的になる、自傷行為、他人への攻撃的な言動などがある。", a: "〇", exp: "正解です。" },
+      { q: "こどもの変化に気付いたときは、こども本人に「最近どう？」「元気がないみたいだけど」「ちょっとイライラしているように見えるけど」といった声掛けをして対話につなげる。被害にあったこどもは、自らの相談を批判せずに受け止めてくれるかを会話の中で探る場合がある。すぐには被害を打ち明けられないことも多いため、継続的な対応を行うことが有効である。", a: "〇", exp: "正解です。" },
+      { q: "こどもとの対話の際、「誰かから嫌なことされてない？」「触られたりしなかった？」「◯◯先生のこと、どう思う？」などと具体的な内容を含む質問をするとよい。", a: "×", exp: "具体的な内容を含む問いは、暗示や誘導となってしまう可能性があるため聞きません。" },
+      { q: "こどもに面談・アンケートを行い、能動的に性暴力の早期発見につなげることが有効であるが、面談やアンケートの実施は事業者の義務ではない。", a: "×", exp: "こども性暴力防止法では、事業者に面談またはアンケートの実施を義務付けています。" },
+      { q: "こどもや保護者が性暴力の被害や悩みを相談しやすい工夫をすることは重要であり、こども性暴力防止法では、事業者に対して、相談窓口を設置することや、その周知をすることを義務付けている。", a: "〇", exp: "正解です。" },
+      { q: "従事者によるこどもへの性暴力や、不適切な行為の疑いなどを認識した際には、直ちに報告し、組織的な対応につなげることが重要である。自分一人で抱え込むことなく、事業者のルールに則って適切に報告する。", a: "〇", exp: "正解です。" },
+      { q: "こども性暴力防止法では、事業者に対し、報告ルールの設定と報告後の対応ルールの設定を義務付けているが、対応チームに所属していない従事者は、職場において、どのようなルールとなっているか日頃から確認しておく必要はない。", a: "×", exp: "すべての従事者が、職場においてどのようなルールとなっているか日頃から確認しておく必要があります。" }
+    ]
+  },
+  {
+    section: "4. 安全確保措置 ② 疑いを把握した従事者の初期対応",
+    questions: [
+      { q: "こどもから被害について打ち明けられたら、まずは安心できる場所を確保し、可能であれば、録音の用意や筆記役の同席など、記録をとる準備を行う。", a: "〇", exp: "正解です。" },
+      { q: "はじめに被害を打ち明けられた時の聴き取りでは、聴き取る内容は最小限にして、こどもが自発的に打ち明けた内容だけ聴き取り、それ以上はこちらから尋ねない。聞き取る内容は、「誰が」「何をした」だけでなく、「なぜ」「いつ」「何回」を聴き取る。", a: "×", exp: "「誰が」「何をした」かが分かれば十分であり、「なぜ」「いつ」「何回」はこどもにとって答えるのが難しいためこちらから尋ねることは避けます。" },
+      { q: "被害にあったこどもに、何度も話を聴いたり、誘導するような質問をしたりすると、質問に含まれる情報やあとから聞いた情報を、自分の考えや体験と思い込んでしまうことがある。このようにして本来の体験の記憶が変わってしまうことを「記憶の汚染」と言う。記憶の汚染は、記憶能力が発達段階にある幼少期などにおいて生じやすいとされているが、年齢が高くても、状況によっては記憶があいまいになり、記憶が変わってしまう場合もある。", a: "〇", exp: "正解です。" },
+      { q: "被害について聴き取るときに、こどもが話していないのに「〇〇先生がやったの？」「〇〇を触られていない？」と尋ねたり、こどもが「触られた」と言っていないのに「どこを触られた」「いつ触られた」と尋ねたりするなど、誘導するような問いかけをすることが「記憶の汚染」につながる。そのため、こどもが自発的に話す内容以上を聴き取ろうとしてはいけない。また、こどもが使った言葉だけを使うようにし、「当たった」と言ったのを「触られたんだね」と言い換えたり、「それはいやだったね」「怖いことをされたんだね」と、こどもが使っていない言葉でコメントしたりしてはいけない。", a: "〇", exp: "正解です。" },
+      { q: "性暴力を打ち明けられた際、基本的には、被害者には非がないと伝えることが大切だが、もし、こどもが自分を責めている様子が見られたときには、こどもにも反省すべき点があったか一緒に考える。また、聴き取りの最後には「話してくれてありがとう」と伝える。", a: "×", exp: "どのような場合であっても被害者には非がなく、「あなたは悪くない」「あなたに落ち度も責任もない」と伝えます。" },
+      { q: "聴き取りの内容は、正確に記録を残すことが重要である。可能であれば、本人の同意のもと、本人に負担感がないか十分に確認した上で、録音することも検討する。録音が難しい場合、可能であれば筆記役の同席を求め、こどもや聴き取りを行った人が何と言ったか、使った表現や言葉をそのまま記録に残す。", a: "〇", exp: "正解です。" },
+      { q: "こどもから聴き取った内容について、組織内、家族や関係機関に情報共有することについて、こども本人に伝えるが、「誰にも言わないで」と言われたら、秘密は守ると約束する。", a: "×", exp: "あなたを守るためにチームで対応する必要があり秘密にはしておけないことを丁寧に説明し、不安を解消できる方法を一緒に考えます。" },
+      { q: "性暴力を認識した場合には、それが疑いの段階であっても重く受け止め、聴き取った事実関係を正確に記録に起こすが、管理者への報告を急ぐ必要はない。", a: "×", exp: "可能な限り早急に、遅くともその日のうちに管理者に報告し、対応について相談します。" }
+    ]
+  },
+  {
+    section: "5. 安全確保措置 ③ 疑いの報告後の組織的な対応",
+    questions: [
+      { q: "性暴力の疑いが生じた場合、被害にあったこどもと、加害が疑われる従事者の接触回避は、事実の確認が取れた後に行えばよい。", a: "×", exp: "事実の確認がとれるまでの間を含めて、速やかに接触しないようにすることが非常に重要です。" },
+      { q: "こども性暴力防止法では、従事者による性暴力の疑いを認めるとき、その事実の有無と内容について調査を行うことが事業者に義務付けられている。", a: "〇", exp: "正解です。" },
+      { q: "性暴力の被害が疑われる場合は、まずは事業者内のみで事実確認を行い、その結果を踏まえて、警察への通報や相談を行う。", a: "×", exp: "犯罪が疑われる場合は、こどもへの聴き取りは必要最小限にとどめ、速やかに警察に通報や相談を行います。" },
+      { q: "こども性暴力防止法では、従事者による性暴力が行われたと認めるとき、被害を受けたこどもの保護・支援のための措置を行うことを事業者に義務付けている。", a: "〇", exp: "正解です。" },
+      { q: "こどものプライバシーを保護し、二次被害を防止するため、他のこどもや保護者に対して一定の説明が必要な場合であっても、うわさが発生したり、うわさが拡がったりしないように対策を講じることが必要である。", a: "〇", exp: "正解です。" }
+    ]
+  },
+  {
+    section: "6. 犯罪事実確認",
+    questions: [
+      { q: "犯罪事実確認とは、事業者が対象となる従事者の性犯罪歴の有無について、こども家庭庁を通じて確認することをいう。こども家庭庁が交付する犯罪事実確認書の申請手続は、事業者において行うので、従事者がしなければならない手続は無い。", a: "×", exp: "従事者もこれまでのすべての戸籍・除籍の提出などが必要です。" },
+      { q: "犯罪事実確認の手続は、原則として、新たにこども性暴力防止法の施行のために開発されるこまもろうシステム上で行う。", a: "〇", exp: "正解です。" },
+      { q: "従事者から戸籍が提出されず、犯罪事実確認が行えない場合には、その従事者はこどもと接する業務に就くことができない。", a: "〇", exp: "正解です。" },
+      { q: "新規採用・異動などにより新たに対象業務に従事する場合は、従事開始前に犯罪事実確認を終えておく必要がある。", a: "〇", exp: "正解です。" },
+      { q: "義務対象事業者において、法施行時に対象業務に従事・内定している人については、施行の日から3年以内に犯罪事実確認を行うことが必要である。認定事業者において、認定時に対象業務に従事・内定している人については、認定の日から１年以内に犯罪事実確認を行うことが必要である。", a: "〇", exp: "正解です。" },
+      { q: "従事者が対象業務に継続して従事している場合、一度犯罪事実確認を行っていれば、従事期間にかかわらず再度確認をする必要はない。", a: "×", exp: "対象業務に継続して従事している場合、5年ごとに改めて犯罪事実確認を実施することが必要です。" },
+      { q: "「いとま特例」が適用され、犯罪事実確認前に従事する場合は、原則として、こどもと一対一にならないことが必要である。", a: "〇", exp: "正解です。" },
+      { q: "性犯罪歴があると認められる場合、事業者に犯罪事実確認書を交付する前に従事者に通知が行われる。誤って性犯罪歴ありとされている場合は、通知を受けた日から２週間以内に従事者本人から訂正請求をすることができる。", a: "〇", exp: "正解です。" }
+    ]
+  },
+  {
+    section: "7. 防止措置",
+    questions: [
+      { q: "防止措置とは、事業者が、従事者によって性暴力が行われるおそれがあると認めるときに、その従事者をこどもと接する業務に就かせないなど、性暴力を防止するために講じなければならない措置をいう。", a: "〇", exp: "正解です。" },
+      { q: "こどもやその保護者から被害の申出があった場合も、まずは調査を行い、その後にこどもと加害が疑われる従事者の接触回避を行う。", a: "×", exp: "被害の申出があった場合は、調査などの前に「おそれ」ありと判断し、まず接触回避を行います。" },
+      { q: "犯罪事実確認の結果、性犯罪歴があったとき、調査などの結果、性暴力や重大な不適切な行為が行われたと合理的に判断されるときには、原則としてこどもと接する業務に就くことができない。", a: "〇", exp: "正解です。" },
+      { q: "不適切な行為が行われたと合理的に判断され、それが初回かつ比較的軽微なものであるような場合、事業者は、まずはそのような行為を繰り返さないように指導を行い、研修を受講させ、注意深くその後の経過観察を行うことが考えられる。指導したにも関わらず同様の行為を繰り返す場合には、より厳格な対応（こどもと接する業務に従事させない）を行う。", a: "〇", exp: "正解です。" }
+    ]
+  },
+  {
+    section: "8. 情報管理措置",
+    questions: [
+      { q: "従事者の性犯罪歴に関する情報が漏えいした場合、深刻な人権侵害につながる可能性があるため、情報管理は決して軽視してはならず、厳格に行うことが求められる。", a: "〇", exp: "正解です。" },
+      { q: "こども性暴力防止法において情報管理の対象となる「性犯罪歴の記録」とは、こども家庭庁から交付される犯罪事実確認書や、犯罪事実確認書に記載された情報を転記したものを指す。", a: "〇", exp: "正解です。" },
+      { q: "性犯罪歴がない旨の情報は「性犯罪歴の記録」に該当せず、情報管理の対象とならない。", a: "×", exp: "性犯罪歴がない旨の情報も「性犯罪歴の記録」に該当するため、情報管理の対象となります。" },
+      { q: "事業者には、安全に性犯罪歴の記録を管理する方策や、情報の漏えいなどが発生した場合の対応の手順、報告・連絡体制を定めた「情報管理規程」を策定することが求められる。", a: "〇", exp: "正解です。" },
+      { q: "情報漏えいの可能性に気づいた場合、組織で定められた情報管理規程に基づいた速やかな報告と対応を行う必要がある。そのため、漏えい時に、誰に、どのような手順で報告するかを知っておくことが重要である。", a: "〇", exp: "正解です。" },
+      { q: "性犯罪歴に関する情報を第三者に教えたり、提供したりすることは許されないが、保護者から問い合わせがあった場合、その保護者のみであれば提供することができる。", a: "×", exp: "職場内、保護者、親しい友人や家族に口外したり、SNS等に投稿したりしてはなりません（退職後も同様）。" },
+      { q: "情報管理措置に関する規定に故意に違反した場合は、その違反行為を行った従事者個人に、罰則が科される。また、従事者個人に対する名誉毀損などに当たり、民事上の損害賠償につながるおそれもある。", a: "〇", exp: "正解です。" }
+    ]
+  }
+];
+
+let state = {
+  empName: "",
+  watchedVideos: {},
+  exercises: {},
+  quizAnswers: {},
+  quizScore: null,
+  quizPassed: false,
+  completedAt: null
+};
+
+let currentVideoId = null;
+
+function saveState() {
+  if (!state.empName) return;
+  try {
+    localStorage.setItem("koseibou_training_v2_" + state.empName, JSON.stringify(state));
+  } catch (e) {}
+  updateProgressUI();
+}
+
+function handleStartClick() {
+  const nameInput = document.getElementById("emp-name");
+  const name = nameInput ? nameInput.value.trim() : "";
+  if (!name) {
+    alert("氏名を入力してください。");
+    return;
+  }
+  try {
+    const saved = localStorage.getItem("koseibou_training_v2_" + name);
+    if (saved) {
+      state = JSON.parse(saved);
+    }
+  } catch (e) {}
+  state.empName = name;
+  saveState();
+
+  document.getElementById("login-view").classList.add("hidden");
+  document.getElementById("main-view").classList.remove("hidden");
+  document.getElementById("header-user").textContent = "受講者：" + state.empName;
+
+  renderVideos();
+  renderExercises();
+  renderQuiz();
+  updateProgressUI();
+}
+
+function switchTab(tab) {
+  ["videos", "exercises", "quiz", "report"].forEach(function(t) {
+    document.getElementById("view-" + t).classList.add("hidden");
+    document.getElementById("tab-" + t).classList.remove("active");
+  });
+  document.getElementById("view-" + tab).classList.remove("hidden");
+  document.getElementById("tab-" + tab).classList.add("active");
+  if (tab === "report") renderReport();
+}
+
+function renderVideos() {
+  const list = document.getElementById("video-list");
+  list.innerHTML = "";
+  VIDEOS.forEach(function(v) {
+    const done = !!state.watchedVideos[v.id];
+    const div = document.createElement("div");
+    div.className = "video-item" + (done ? " done" : "");
+
+    const infoDiv = document.createElement("div");
+    const titleEl = document.createElement("strong");
+    titleEl.textContent = v.title;
+    const durEl = document.createElement("div");
+    durEl.style.fontSize = "0.85rem";
+    durEl.style.color = "#666";
+    durEl.textContent = "標準時間：" + v.duration;
+    infoDiv.appendChild(titleEl);
+    infoDiv.appendChild(durEl);
+
+    const actionDiv = document.createElement("div");
+    actionDiv.style.display = "flex";
+    actionDiv.style.alignItems = "center";
+    actionDiv.style.gap = "10px";
+
+    const badge = document.createElement("span");
+    badge.className = "badge " + (done ? "badge-done" : "badge-pending");
+    badge.textContent = done ? "視聴完了" : "未視聴";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-sm";
+    btn.textContent = "再生する";
+    btn.addEventListener("click", function() {
+      playVideo(v.id, v.title);
+    });
+
+    actionDiv.appendChild(badge);
+    actionDiv.appendChild(btn);
+    div.appendChild(infoDiv);
+    div.appendChild(actionDiv);
+    list.appendChild(div);
+  });
+}
+
+function playVideo(videoId, title) {
+  currentVideoId = videoId;
+  document.getElementById("player-container").classList.remove("hidden");
+  document.getElementById("now-playing-title").textContent = title;
+  document.getElementById("watch-status").textContent = "再生中（視聴が終わったら「視聴完了にする」を押してください）";
+  document.getElementById("yt-iframe").src = "https://www.youtube.com/embed/" + videoId + "?rel=0";
+  window.scrollTo({ top: 150, behavior: "smooth" });
+}
+
+function completeCurrentVideo() {
+  if (!currentVideoId) return;
+  state.watchedVideos[currentVideoId] = new Date().toLocaleString("ja-JP");
+  saveState();
+  renderVideos();
+  document.getElementById("watch-status").textContent = "この動画を視聴完了にしました。";
+}
+
+function closePlayer() {
+  document.getElementById("yt-iframe").src = "";
+  document.getElementById("player-container").classList.add("hidden");
+}
+
+function renderExercises() {
+  const container = document.getElementById("exercise-list");
+  container.innerHTML = "";
+  EXERCISES.forEach(function(ex) {
+    const saved = state.exercises[ex.id] || null;
+    const div = document.createElement("div");
+    div.className = "card";
+    div.style.border = "1.5px solid var(--border)";
+
+    let optionsHtml = '<div class="choice-list">';
+    ex.options.forEach(function(opt, idx) {
+      const isChecked = saved && saved.choiceIndex === idx;
+      optionsHtml +=
+        '<label class="choice-label">' +
+          '<input type="radio" name="radio-' + ex.id + '" value="' + idx + '"' + (isChecked ? ' checked' : '') + '>' +
+          '<span>' + opt + '</span>' +
+        '</label>';
+    });
+    optionsHtml += '</div>';
+
+    let expClass = "explanation hidden";
+    let expHtml = "";
+    if (saved) {
+      expClass = "explanation " + (saved.isCorrect ? "exp-ok" : "exp-ng");
+      expHtml =
+        "<strong>" + (saved.isCorrect ? "正解です！" : "不正解（正解は " + ex.options[ex.correct].slice(0, 2) + " です）") + "</strong><br>" +
+        ex.explanation;
+    }
+
+    div.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+        '<h3 style="margin:0; font-size:1.05rem; color:var(--primary);">' + ex.title + '</h3>' +
+        '<span class="badge ' + (saved ? "badge-done" : "badge-pending") + '" id="badge-' + ex.id + '">' + (saved ? (saved.isCorrect ? "回答済（正解）" : "回答済") : "未回答") + '</span>' +
+      '</div>' +
+      '<p style="margin:12px 0;">' + ex.prompt + '</p>' +
+      optionsHtml +
+      '<div style="margin-top:10px;">' +
+        '<button type="button" class="btn btn-sm ex-save-btn" data-exid="' + ex.id + '">回答を確定して解説を見る</button>' +
+      '</div>' +
+      '<div class="' + expClass + '" id="exp-' + ex.id + '">' + expHtml + '</div>';
+
+    container.appendChild(div);
+  });
+
+  container.querySelectorAll(".ex-save-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      saveExercise(btn.getAttribute("data-exid"));
+    });
+  });
+}
+
+function saveExercise(exId) {
+  const checked = document.querySelector('input[name="radio-' + exId + '"]:checked');
+  if (!checked) {
+    alert("選択肢を1つ選んでください。");
+    return;
+  }
+  const ex = EXERCISES.find(function(item) { return item.id === exId; });
+  const idx = parseInt(checked.value, 10);
+  const isCorrect = (idx === ex.correct);
+
+  state.exercises[exId] = {
+    choiceIndex: idx,
+    choiceText: ex.options[idx],
+    isCorrect: isCorrect
+  };
+  saveState();
+
+  const badge = document.getElementById("badge-" + exId);
+  badge.className = "badge badge-done";
+  badge.textContent = isCorrect ? "回答済（正解）" : "回答済";
+
+  const expEl = document.getElementById("exp-" + exId);
+  expEl.classList.remove("hidden", "exp-ok", "exp-ng");
+  expEl.classList.add(isCorrect ? "exp-ok" : "exp-ng");
+  expEl.innerHTML =
+    "<strong>" + (isCorrect ? "正解です！" : "不正解（正解は " + ex.options[ex.correct].slice(0, 2) + " です）") + "</strong><br>" +
+    ex.explanation;
+}
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  let qIndex = 0;
+  QUIZ_SECTIONS.forEach(function(sec) {
+    const h = document.createElement("div");
+    h.className = "quiz-section-title";
+    h.textContent = sec.section;
+    container.appendChild(h);
+
+    sec.questions.forEach(function(item) {
+      qIndex++;
+      const qKey = "q" + qIndex;
+      const prev = state.quizAnswers[qKey] || "";
+      const div = document.createElement("div");
+      div.className = "quiz-q";
+      div.id = "box-" + qKey;
+      div.innerHTML =
+        '<div><strong>問' + qIndex + '.</strong> ' + item.q + '</div>' +
+        '<div class="ox-group">' +
+          '<label class="ox-label"><input type="radio" name="' + qKey + '" value="〇"' + (prev === "〇" ? " checked" : "") + '> 〇（正しい）</label>' +
+          '<label class="ox-label"><input type="radio" name="' + qKey + '" value="×"' + (prev === "×" ? " checked" : "") + '> ×（誤り）</label>' +
+        '</div>' +
+        '<div class="explanation hidden" id="exp-' + qKey + '"></div>';
+      container.appendChild(div);
+    });
+  });
+}
+
+function gradeQuiz() {
+  let qIndex = 0;
+  let score = 0;
+  let unanswered = 0;
+
+  QUIZ_SECTIONS.forEach(function(sec) {
+    sec.questions.forEach(function(item) {
+      qIndex++;
+      const qKey = "q" + qIndex;
+      const checked = document.querySelector('input[name="' + qKey + '"]:checked');
+      const expEl = document.getElementById("exp-" + qKey);
+      if (!checked) {
+        unanswered++;
+        return;
+      }
+      const val = checked.value;
+      state.quizAnswers[qKey] = val;
+      const isCorrect = (val === item.a);
+      if (isCorrect) score++;
+      expEl.classList.remove("hidden", "exp-ok", "exp-ng");
+      expEl.classList.add(isCorrect ? "exp-ok" : "exp-ng");
+      expEl.innerHTML = "<strong>" + (isCorrect ? "正解" : "不正解") + "（正解：" + item.a + "）</strong><br>" + item.exp;
+    });
+  });
+
+  if (unanswered > 0) {
+    alert("未回答の設問が " + unanswered + " 問あります。すべて回答してください。");
+    return;
+  }
+
+  const total = qIndex;
+  const pct = Math.round((score / total) * 100);
+  const passed = pct >= 80;
+  state.quizScore = score + "/" + total + " (" + pct + "%)";
+  state.quizPassed = passed;
+  if (passed && Object.keys(state.watchedVideos).length === VIDEOS.length && Object.keys(state.exercises).length === EXERCISES.length) {
+    state.completedAt = new Date().toLocaleString("ja-JP");
+  }
+  saveState();
+
+  const resBox = document.getElementById("quiz-result-box");
+  resBox.classList.remove("hidden");
+  resBox.innerHTML =
+    '<h3 style="margin-top:0; color:' + (passed ? "var(--success)" : "var(--danger)") + ';">' +
+      '採点結果：' + score + ' / ' + total + ' 問正解（正答率 ' + pct + '%） — ' + (passed ? "合格" : "再挑戦してください（80%以上で合格）") +
+    '</h3>' +
+    '<p>各設問の下に正誤と解説が表示されています。誤った箇所を復習してください。</p>';
+  resBox.scrollIntoView({ behavior: "smooth" });
+}
+
+function updateProgressUI() {
+  const vDone = Object.keys(state.watchedVideos).length;
+  const eDone = Object.keys(state.exercises).length;
+  const qDone = state.quizPassed ? 1 : 0;
+
+  document.getElementById("pill-videos").textContent = vDone + " / " + VIDEOS.length + " 完了";
+  document.getElementById("pill-exercises").textContent = eDone + " / " + EXERCISES.length + " 完了";
+  document.getElementById("pill-quiz").textContent = state.quizScore ? state.quizScore : "未受験";
+
+  const totalSteps = VIDEOS.length + EXERCISES.length + 1;
+  const currentSteps = vDone + eDone + qDone;
+  const pct = Math.round((currentSteps / totalSteps) * 100);
+  document.getElementById("overall-bar").style.width = pct + "%";
+  document.getElementById("overall-text").textContent = pct + "% 完了";
+}
+
+function getExerciseSummaryText(exId) {
+  const item = state.exercises[exId];
+  if (!item) return "";
+  return (item.isCorrect ? "【正解】" : "【不正解】") + item.choiceText;
+}
+
+function renderReport() {
+  const vDone = Object.keys(state.watchedVideos).length;
+  const eDone = Object.keys(state.exercises).length;
+  document.getElementById("summary-box").innerHTML =
+    "<p><strong>氏名：</strong>" + state.empName + "</p>" +
+    "<p><strong>動画視聴：</strong>" + vDone + " / " + VIDEOS.length + " 本完了</p>" +
+    "<p><strong>個人演習：</strong>" + eDone + " / " + EXERCISES.length + " 単元完了</p>" +
+    "<p><strong>確認テスト：</strong>" + (state.quizScore || "未受験") + "（" + (state.quizPassed ? "合格" : "未合格") + "）</p>";
+}
+
+function downloadCSV() {
+  const vDone = Object.keys(state.watchedVideos).length;
+  const eDone = Object.keys(state.exercises).length;
+  const now = new Date().toLocaleString("ja-JP");
+  const headers = ["送信日時", "氏名", "動画視聴", "演習完了", "確認テスト", "合否", "演習1", "演習2", "演習3", "演習4", "演習5"];
+  const row = [
+    now,
+    state.empName,
+    vDone + "/" + VIDEOS.length,
+    eDone + "/" + EXERCISES.length,
+    state.quizScore || "未受験",
+    state.quizPassed ? "合格" : "未合格",
+    getExerciseSummaryText("ex1"),
+    getExerciseSummaryText("ex2"),
+    getExerciseSummaryText("ex3"),
+    getExerciseSummaryText("ex4"),
+    getExerciseSummaryText("ex5")
+  ].map(function(v) {
+    return '"' + String(v).replace(/"/g, '""') + '"';
+  });
+
+  const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+  const csv = bom.reduce(function(a, b) { return a + String.fromCharCode(b); }, "") + headers.join(",") + "\n" + row.join(",");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "研修結果_" + state.empName + ".csv";
+  link.click();
+}
+
+async function sendToGAS() {
+  const statusEl = document.getElementById("gas-status");
+  statusEl.style.color = "#1e56a0";
+  statusEl.textContent = "送信中... しばらくお待ちください。";
+  try {
+    await fetch(GAS_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        empName: state.empName,
+        videosCompleted: Object.keys(state.watchedVideos).length + "/" + VIDEOS.length,
+        exercisesCompleted: Object.keys(state.exercises).length + "/" + EXERCISES.length,
+        quizScore: state.quizScore || "未受験",
+        quizPassed: state.quizPassed ? "合格" : "未合格",
+        exercises: {
+          ex1: getExerciseSummaryText("ex1"),
+          ex2: getExerciseSummaryText("ex2"),
+          ex3: getExerciseSummaryText("ex3"),
+          ex4: getExerciseSummaryText("ex4"),
+          ex5: getExerciseSummaryText("ex5")
+        },
+        submittedAt: new Date().toLocaleString("ja-JP")
+      })
+    });
+    statusEl.style.color = "#27ae60";
+    statusEl.textContent = "送信が完了しました。管理者（info@nagaoka-swim.com）へ受講結果が通知されました。";
+  } catch (e) {
+    statusEl.style.color = "#c0392b";
+    statusEl.textContent = "送信エラーが発生しました。通信環境をご確認のうえ再度お試しください。";
+  }
+}
+
+document.getElementById("start-btn").addEventListener("click", handleStartClick);
+document.getElementById("complete-video-btn").addEventListener("click", completeCurrentVideo);
+document.getElementById("close-player-btn").addEventListener("click", closePlayer);
+document.getElementById("grade-quiz-btn").addEventListener("click", gradeQuiz);
+document.getElementById("send-gas-btn").addEventListener("click", sendToGAS);
+document.getElementById("download-csv-btn").addEventListener("click", downloadCSV);
+document.querySelectorAll(".tab-btn").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    switchTab(btn.getAttribute("data-tab"));
+  });
+});
+</script>
+</body>
+</html>
